@@ -1,0 +1,6 @@
+.secret_key
+workflow.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/

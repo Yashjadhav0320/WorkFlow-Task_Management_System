@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101936">
+<meta name="description" content="WorkFlow – a focused workspace for projects, tasks, deadlines and team progress.">
+<title>WorkFlow – Smart Project &amp; Task Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("wf-theme")||"light"}catch(e){}</script>
+</head>
+<body class="landing" id="top">
+
+<header class="l-nav">
+  <a class="l-brand" href="{{ url_for('index') }}"><span class="logo"><i></i><i></i><i></i></span>WorkFlow</a>
+  <nav class="l-links" id="lLinks" aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#preview">Preview</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="l-actions">
+    <button class="btn" id="lTheme" type="button" aria-label="Toggle theme">◐</button>
+    {% if signed_in %}
+      <a class="btn primary" href="{{ url_for('dashboard_page') }}">Open dashboard</a>
+    {% else %}
+      <a class="btn primary" href="{{ url_for('admin_login') }}">Admin sign in</a>
+    {% endif %}
+    <button class="btn l-burger" id="lBurger" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="l-hero">
+    <div class="l-hero-copy">
+      <span class="eyebrow">YOUR WORK. IN SYNC.</span>
+      <h1>Make every <em>move</em> count.</h1>
+      <p>WorkFlow gives you one clear view of your projects, priorities and progress — from the first task to the final launch.</p>
+      <div class="l-cta">
+        {% if signed_in %}
+          <a class="btn primary big-btn" href="{{ url_for('dashboard_page') }}">Go to dashboard →</a>
+        {% else %}
+          <a class="btn primary big-btn" href="{{ url_for('admin_login') }}">Sign in to dashboard →</a>
+        {% endif %}
+        <a class="btn big-btn" href="#features">See features</a>
+      </div>
+      <ul class="l-trust"><li>Kanban board</li><li>Reports &amp; CSV export</li><li>Light &amp; dark theme</li></ul>
+    </div>
+
+    <div class="l-mock" aria-hidden="true">
+      <div class="mock-top"><i></i><i></i><i></i></div>
+      <div class="mock-heading"><div><span class="eyebrow">WORKSPACE OVERVIEW</span><h3>Project dashboard</h3></div><span class="live-pill"><i></i> Sample data</span></div>
+      <div class="mock-stats">
+        <div><span>Projects</span><b>{{ stats.projects }}</b></div>
+        <div><span>In progress</span><b>{{ stats.progress }}</b></div>
+        <div><span>Completed</span><b>{{ stats.done }}</b></div>
+      </div>
+      <div class="mock-cols">
+        <div style="--c:#8a90ab"><h4>To do</h4>{% for task in sample_tasks if task.status == 'todo' %}<p>{{ task.title }}</p>{% endfor %}</div>
+        <div style="--c:#4f5bff"><h4>In progress</h4>{% for task in sample_tasks if task.status == 'progress' %}<p>{{ task.title }}</p>{% endfor %}</div>
+        <div style="--c:#0fa97f"><h4>Review / Done</h4>{% for task in sample_tasks if task.status in ['review','done'] %}<p>{{ task.title }}</p>{% endfor %}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-overview" aria-label="Workspace snapshot">
+    <div class="overview-head">
+      <div><span class="eyebrow">LIVE WORKSPACE SNAPSHOT</span><h2>Your work, at a glance</h2><p>Temporary demo records are loaded automatically when the database is first created.</p></div>
+      <span class="sample-label"><i></i> DEMO DATA</span>
+    </div>
+    <div class="overview-stats">
+      <article class="overview-stat"><span class="stat-icon purple">▦</span><span class="stat-label">Total projects</span><strong>{{ stats.projects }}</strong><small>Active workspaces</small></article>
+      <article class="overview-stat"><span class="stat-icon blue">◷</span><span class="stat-label">In progress</span><strong>{{ stats.progress }}</strong><small>Tasks being worked on</small></article>
+      <article class="overview-stat"><span class="stat-icon green">✓</span><span class="stat-label">Completed</span><strong>{{ stats.done }}</strong><small>Finished tasks</small></article>
+      <article class="overview-stat"><span class="stat-icon orange">⌁</span><span class="stat-label">In review</span><strong>{{ stats.review }}</strong><small>Waiting for review</small></article>
+    </div>
+    <div class="overview-bottom">
+      <div class="overview-projects"><h3>Recent projects</h3>
+        {% for project in recent_projects %}
+        <div class="overview-project"><span class="project-mark" style="--project-color:{{ project.color }}"></span><span class="project-name">{{ project.name }}<small>{{ project.task_count }} tasks</small></span><span class="project-deadline">{{ project.deadline or 'No deadline' }}</span></div>
+        {% else %}<p class="muted">No projects yet. Sign in to create your first project.</p>{% endfor %}
+      </div>
+      <div class="overview-action"><span class="eyebrow">ADMIN WORKSPACE</span><h3>Ready to manage your work?</h3><p>Create projects, assign tasks, track deadlines and export reports from one place.</p>
+        {% if signed_in %}<a class="btn primary" href="{{ url_for('dashboard_page') }}">Open dashboard <span>→</span></a>{% else %}<a class="btn primary" href="{{ url_for('admin_login') }}">Admin sign in <span>→</span></a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="l-section" id="features">
+    <span class="eyebrow">FEATURES</span>
+    <h2>Everything you need to keep work moving</h2>
+    <div class="l-grid">
+      <article class="l-card"><span class="l-ico">▦</span><h3>Kanban task board</h3><p>Drag tasks between To do, In progress, In review and Done. Status updates save instantly.</p></article>
+      <article class="l-card"><span class="l-ico">◔</span><h3>Project progress</h3><p>See completion for every project at a glance, with deadlines and overdue highlighting.</p></article>
+      <article class="l-card"><span class="l-ico">✎</span><h3>Priorities &amp; assignees</h3><p>Set priority, owner and due date on every task, then search and filter by project.</p></article>
+      <article class="l-card"><span class="l-ico">💬</span><h3>Task discussions</h3><p>Keep context together with comments on each task and a workspace-wide activity timeline.</p></article>
+      <article class="l-card"><span class="l-ico">▤</span><h3>Reports &amp; export</h3><p>Completion rate, overdue and high-priority summaries, plus one-click CSV for Excel or Sheets.</p></article>
+      <article class="l-card"><span class="l-ico">🔒</span><h3>Admin-only access</h3><p>A single protected administrator sign-in. No public registration and every API route is guarded.</p></article>
+    </div>
+  </section>
+
+  <section class="l-section l-alt" id="how">
+    <span class="eyebrow">HOW IT WORKS</span>
+    <h2>From idea to done in three steps</h2>
+    <ol class="l-steps">
+      <li><b>1</b><h3>Create a project</h3><p>Name it, pick a colour and set a deadline.</p></li>
+      <li><b>2</b><h3>Add and assign tasks</h3><p>Break the work down and give each task an owner and priority.</p></li>
+      <li><b>3</b><h3>Track to completion</h3><p>Move cards across the board and watch progress update live.</p></li>
+    </ol>
+  </section>
+
+  <section class="l-section" id="preview">
+    <span class="eyebrow">PREVIEW</span>
+    <h2>Try the interface</h2>
+    <p class="l-lead">A small interactive taste of the task board. Click a card to move it forward.</p>
+    <div class="demo" id="demo" aria-label="Interactive board preview"></div>
+    <p class="muted demo-hint" id="demoHint">Click any card to advance it to the next column.</p>
+  </section>
+
+  <section class="l-section l-alt" id="faq">
+    <span class="eyebrow">FAQ</span>
+    <h2>Good to know</h2>
+    <div class="faq">
+      <details><summary>Who can sign in?</summary><p>Only the single administrator account configured on the server. There is no public sign-up.</p></details>
+      <details><summary>Where is my data stored?</summary><p>In a local SQLite database file (<code>workflow.db</code>) next to the app.</p></details>
+      <details><summary>Can I export my tasks?</summary><p>Yes. Use <b>Export CSV</b> in the dashboard to open them in Excel or Google Sheets.</p></details>
+      <details><summary>Does it work on mobile?</summary><p>Yes. The layout is responsive and there is a light and a dark theme.</p></details>
+    </div>
+  </section>
+
+  <section class="l-final">
+    <h2>Ready to get organised?</h2>
+    {% if signed_in %}
+      <a class="btn primary big-btn" href="{{ url_for('dashboard_page') }}">Open dashboard →</a>
+    {% else %}
+      <a class="btn primary big-btn" href="{{ url_for('admin_login') }}">Admin sign in →</a>
+    {% endif %}
+  </section>
+</main>
+
+<footer class="l-footer">© 2026 WorkFlow · Smart project management · <a href="#top" id="toTop">Back to top ↑</a></footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('lTheme');
+  function setLandingTheme(t) {
+    root.dataset.theme = t;
+    try { localStorage.setItem('wf-theme', t); } catch (e) {}
+    if (themeBtn) {
+      themeBtn.textContent = t === 'dark' ? '☀' : '◐';
+      themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    }
+  }
+  try { setLandingTheme(localStorage.getItem('wf-theme') || 'light'); } catch (e) { setLandingTheme('light'); }
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    setLandingTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  var burger = document.getElementById('lBurger'), links = document.getElementById('lLinks');
+  if (burger && links) burger.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  if (links && burger) links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.textContent = '☰'; }
+  });
+  var toTop = document.getElementById('toTop');
+  if (toTop) toTop.addEventListener('click', function (e) {
+    e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* interactive board preview */
+  var cols = [['todo', 'To do', '#8a90ab'], ['progress', 'In progress', '#4f5bff'], ['done', 'Done', '#0fa97f']];
+  var cards = [
+    { t: 'Design homepage', s: 0 }, { t: 'Write launch email', s: 0 },
+    { t: 'Build navigation', s: 1 }, { t: 'Audit content', s: 2 }
+  ];
+  var demo = document.getElementById('demo');
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function draw() {
+    demo.innerHTML = cols.map(function (c, i) {
+      var items = cards.map(function (k, idx) { return { k: k, idx: idx }; }).filter(function (x) { return x.k.s === i; });
+      return '<div class="demo-col" style="--c:' + c[2] + '"><h4>' + c[1] + '<em>' + items.length + '</em></h4>' +
+        items.map(function (x) { return '<button type="button" class="demo-card" data-i="' + x.idx + '">' + esc(x.k.t) + '</button>'; }).join('') + '</div>';
+    }).join('');
+  }
+  demo.addEventListener('click', function (e) {
+    var b = e.target.closest('.demo-card'); if (!b) return;
+    var c = cards[+b.dataset.i];
+    c.s = (c.s + 1) % cols.length;
+    draw();
+    var hint = document.getElementById('demoHint');
+    hint.textContent = '"' + c.t + '" moved to ' + cols[c.s][1] + '. Click it again to continue.';
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

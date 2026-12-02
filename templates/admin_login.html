@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101936">
+<title>Admin Sign In | WorkFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body"><main class="login-shell">
+<section class="login-visual"><div class="login-brand"><span class="logo"><i></i><i></i><i></i></span>WorkFlow</div>
+<div class="visual-copy"><span class="eyebrow">YOUR WORK. IN SYNC.</span><h1>Make every<br><em>move count.</em></h1><p>A clear view of your projects, priorities and progress — all in one focused workspace.</p></div>
+<div class="visual-bottom"><span>PROJECTS</span><span>TASKS</span><span>INSIGHTS</span></div><div class="orb orb-one"></div><div class="orb orb-two"></div></section>
+<section class="login-panel"><div class="login-card"><a class="login-back" href="{{ url_for('index') }}">← Back to home</a><div class="login-icon">✦</div><span class="eyebrow">SECURE ACCESS</span><h2>Welcome back, Admin</h2><p class="login-sub">Sign in to manage your WorkFlow workspace.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="login-alert {{ category }}" role="alert">{{ message }}</div>{% endfor %}{% endwith %}
+<form method="post" class="login-form" autocomplete="on"><label for="username">Administrator username</label><input id="username" name="username" type="text" placeholder="Enter admin username" autocomplete="username" required autofocus>
+<div class="password-label"><label for="password">Password</label></div><div class="password-wrap"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+<button class="login-submit" type="submit">Sign in to dashboard <span>→</span></button></form>
+<div class="login-security"><span>▣</span> Admin-only access · No public registration</div></div><footer class="login-footer">© 2026 WorkFlow · Smart project management</footer></section>
+</main><script>
+const toggle=document.getElementById('togglePassword');toggle.addEventListener('click',()=>{const field=document.getElementById('password');const showing=field.type==='text';field.type=showing?'password':'text';toggle.textContent=showing?'Show':'Hide';toggle.setAttribute('aria-label',showing?'Show password':'Hide password');});
+</script></body></html>
